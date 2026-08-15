@@ -1,0 +1,567 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Happy Anniversary My Love 💕</title>
+
+  <!-- Google Fonts: Quicksand & Dancing Script -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&family=Quicksand:wght@400;600;700&display=swap" rel="stylesheet">
+
+  <!-- FontAwesome Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+  <!-- Libraries -->
+  <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11.0.19/dist/sweetalert2.all.min.js"></script>
+  <script src="https://unpkg.com/typeit@8.7.0/dist/index.umd.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1/dist/confetti.browser.min.js"></script>
+
+  <style>
+    :root {
+      --bg-gradient: linear-gradient(135deg, #FFD1DC 0%, #E6E6FA 50%, #D4F1F9 100%);
+      --card-bg: rgba(255, 255, 255, 0.85);
+      --accent-pink: #ff85a1;
+      --accent-hover: #f76c8c;
+      --text-main: #5c4b51;
+      --text-muted: #8d7b82;
+      --border-radius: 24px;
+      --box-shadow: 0 15px 35px rgba(230, 180, 200, 0.4);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      background: var(--bg-gradient);
+      background-attachment: fixed;
+      font-family: 'Quicksand', sans-serif;
+      color: var(--text-main);
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      overflow-x: hidden;
+      padding: 20px;
+      user-select: none;
+    }
+
+    #wallpaper {
+      position: fixed;
+      inset: 0;
+      width: 100vw;
+      height: 100vh;
+      object-fit: cover;
+      z-index: -2;
+    }
+
+    #beneranblur {
+      position: fixed;
+      inset: 0;
+      background: rgba(255, 255, 255, 0.18);
+      backdrop-filter: blur(4px);
+      -webkit-backdrop-filter: blur(4px);
+      z-index: -1;
+      pointer-events: none;
+    }
+
+    .heart-particle {
+      position: absolute;
+      color: var(--accent-pink);
+      font-size: 1.2rem;
+      pointer-events: none;
+      animation: floatUp 6s linear infinite;
+      opacity: 0.7;
+      z-index: 0;
+    }
+
+    @keyframes floatUp {
+      0% {
+        transform: translateY(100vh) rotate(0deg);
+        opacity: 0.8;
+      }
+      100% {
+        transform: translateY(-10vh) rotate(360deg);
+        opacity: 0;
+      }
+    }
+
+    body::before {
+      content: "Made with 💖 by Kapil (Nunu)";
+      position: fixed;
+      bottom: 15px;
+      right: 20px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: var(--text-muted);
+      z-index: 10;
+      background: rgba(255, 255, 255, 0.6);
+      padding: 6px 14px;
+      border-radius: 20px;
+      backdrop-filter: blur(5px);
+    }
+
+    #Content {
+      position: relative;
+      z-index: 2;
+      width: 100%;
+      max-width: 450px;
+      background: var(--card-bg);
+      backdrop-filter: blur(10px);
+      border-radius: var(--border-radius);
+      box-shadow: var(--box-shadow);
+      border: 2px solid rgba(255, 255, 255, 0.8);
+      padding: 30px 25px;
+      text-align: center;
+      transition: all 0.4s ease;
+    }
+
+    #kadoIn {
+      cursor: pointer;
+      margin: 20px 0;
+      display: inline-block;
+      transition: transform 0.3s ease;
+    }
+
+    #kadoIn:hover {
+      transform: scale(1.1) rotate(3deg);
+    }
+
+    #kadoIn img {
+      width: 120px;
+      height: 120px;
+      object-fit: cover;
+      filter: drop-shadow(0 8px 15px rgba(255, 133, 161, 0.4));
+    }
+
+    #ket {
+      font-size: 1.1rem;
+      font-weight: 700;
+      color: var(--accent-pink);
+      margin-top: 10px;
+    }
+
+    .kumpulanstiker {
+      margin: 15px 0;
+      height: 110px;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
+
+    .kumpulanstiker img {
+      display: none;
+      width: 105px;
+      height: 105px;
+      object-fit: cover;
+      border-radius: 50%;
+      border: 4px solid #ffffff;
+      box-shadow: 0 8px 20px rgba(0,0,0,0.1);
+      animation: bounce 2s infinite ease-in-out;
+    }
+
+    @keyframes bounce {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-8px); }
+    }
+
+    .halo {
+      font-size: 1.3rem !important;
+      font-weight: 700;
+      color: var(--accent-pink);
+      margin-bottom: 15px;
+    }
+
+    blockquote {
+      background: rgba(255, 255, 255, 0.6);
+      border-radius: 16px;
+      padding: 20px;
+      border: 1px dashed var(--accent-pink);
+      margin: 15px 0;
+      min-height: 120px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      position: relative;
+    }
+
+    blockquote p {
+      font-size: 1rem;
+      line-height: 1.5;
+      font-weight: 600;
+      color: var(--text-main);
+    }
+
+    .gaya2 {
+      font-size: 0.95rem;
+      font-family: 'Quicksand', sans-serif;
+    }
+
+    #kolombaru {
+      display: none;
+      gap: 12px;
+      justify-content: center;
+      margin-top: 15px;
+    }
+
+    #kolombaru li {
+      list-style: none;
+      font-size: 1.8rem;
+      cursor: pointer;
+      background: #ffffff;
+      width: 50px;
+      height: 50px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: 50%;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.08);
+      transition: all 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    }
+
+    #kolombaru li:hover {
+      transform: scale(1.25) rotate(10deg);
+      background: #ffe6ea;
+    }
+
+    #Tombol {
+      margin-top: 20px;
+      display: flex;
+      justify-content: center;
+    }
+
+    #Tombol a {
+      background: var(--accent-pink);
+      color: white;
+      padding: 12px 28px;
+      border-radius: 30px;
+      font-weight: 700;
+      font-size: 1rem;
+      box-shadow: 0 6px 20px rgba(255, 133, 161, 0.4);
+      transition: all 0.3s ease;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    #Tombol a:hover {
+      background: var(--accent-hover);
+      transform: translateY(-3px);
+      box-shadow: 0 8px 25px rgba(255, 133, 161, 0.6);
+    }
+
+    #opsL {
+      font-size: 0.8rem;
+      color: var(--text-muted);
+      margin-top: 10px;
+      cursor: pointer;
+      font-weight: 600;
+    }
+
+    .sembunyi { display: none !important; }
+
+    .swal2-popup {
+      border-radius: 24px !important;
+      font-family: 'Quicksand', sans-serif !important;
+      background: rgba(255, 255, 255, 0.95) !important;
+      backdrop-filter: blur(10px);
+    }
+    .swal2-styled.swal2-confirm {
+      background-color: var(--accent-pink) !important;
+      border-radius: 20px !important;
+    }
+    .swal2-styled.swal2-cancel {
+      border-radius: 20px !important;
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- Romantic Background Music -->
+  <audio id="linkmp3" class="sembunyi" loop src="c:\Users\kapil\OneDrive\Desktop\ANNANYA-main\ANNANYA-main\music\music.mp3"></audio>
+
+  <!-- Wallpaper -->
+  <img src="c:\Users\kapil\OneDrive\Desktop\ANNANYA-main\ANNANYA-main\assets\wp.jpg" id="wallpaper" alt="Wallpaper" />
+  <div id="beneranblur"></div>
+
+  <div id="Content">
+
+    <div id="kadoIn">
+      <img src="c:\Users\kapil\OneDrive\Desktop\ANNANYA-main\ANNANYA-main\assets\kadoin.png" alt="Gift Box" />
+    </div>
+    <p id="ket">Tap the gift, my love! 🎁</p>
+
+    <div class="kumpulanstiker">
+      <img src="c:\Users\kapil\OneDrive\Desktop\ANNANYA-main\ANNANYA-main\assets\bunga.gif" id="fotostiker" alt="Cute Sticker" />
+      <img src="c:\Users\kapil\OneDrive\Desktop\ANNANYA-main\ANNANYA-main\assets\pandacoklat.gif" id="fotostiker1" alt="Cute Bear" />
+      <img src="c:\Users\kapil\OneDrive\Desktop\ANNANYA-main\ANNANYA-main\assets\cilukba.gif" id="fotostiker2" alt="Panda Love" />
+      <img src="c:\Users\kapil\OneDrive\Desktop\ANNANYA-main\ANNANYA-main\assets\pusn.gif" id="fotostiker3" alt="Cute Hearts" />
+      <img src="c:\Users\kapil\OneDrive\Desktop\ANNANYA-main\ANNANYA-main\assets\pandacoklat.gif" id="fotostiker4" alt="Cat Hug" />
+      <img src="c:\Users\kapil\OneDrive\Desktop\ANNANYA-main\ANNANYA-main\assets\weee.gif" id="fotostiker5" alt="Kiss" />
+    </div>
+
+    <p id="halo" class="halo"></p>
+
+    <div>
+      <blockquote id="bq">
+        <p id="kalimat">I have something sweet for you, baby! 💖</p>
+        <p id="pesan1" class="sembunyi">Tap all four hearts below to unlock your surprise! ✨</p>
+        
+        <div id="kolombaru">
+          <li id="lv1">💖</li>
+          <li id="lv2">🌸</li>
+          <li id="lv3">👩‍❤️‍👨</li>
+          <li id="lv4">💍</li>
+        </div>
+
+        <p id="pesan2" class="sembunyi">Hold on a second...</p>
+        <p id="pesan3" class="sembunyi">Hey.. today is our special day! 🎉</p>
+        <p id="pesan4" class="sembunyi">Happy Anniversary My Entire Universe ✨</p>
+        <p id="pesan5" class="gaya2 sembunyi">Another amazing year together, and you're still my favorite person in the world! 🥰</p>
+        <p id="pesan6" class="gaya2 sembunyi">From being my adorable girlfriend to my future wife, loving you is the easiest decision ever 💕</p>
+        <p id="pesan7" class="gaya2 sembunyi">May our love continue to bloom every single day until forever!</p>
+        <p id="pesan8" class="gaya2 sembunyi">Sooooooo...</p>
+        <p id="pesan9" class="gaya2 sembunyi">I don't just count the days we spend together, I celebrate every smile, quiet hug, and beautiful dream we share 💕</p>
+        <p id="pesan10" class="gaya2 sembunyi">Thank you for bringing endless warmth to my heart. I love you, Baby! Forever and always. ❤️</p>
+
+        <p id="opsL" class="sembunyi">Tap to continue ✨</p>
+      </blockquote>
+    </div>
+
+    <div id="Tombol" class="sembunyi">
+      <a id="By"><i class="fa-solid fa-heart"></i> 👉 See Our Memories Carousel! 🎠</a>
+    </div>
+
+  </div>
+
+  <script>
+    function createHeart() {
+      const heart = document.createElement("div");
+      heart.className = "fas fa-heart heart-particle";
+      heart.style.left = Math.random() * 100 + "vw";
+      heart.style.animationDuration = Math.random() * 3 + 4 + "s";
+      heart.style.fontSize = Math.random() * 10 + 15 + "px";
+      document.body.appendChild(heart);
+      
+      setTimeout(() => { heart.remove(); }, 6000);
+    }
+    setInterval(createHeart, 300);
+
+    const carouselSongPathKey = "carouselSongPath";
+    const carouselSecondSongPath = "c:\\Users\\kapil\\OneDrive\\Desktop\\Birthday0111\\Birthday0111\\music\\music2.mp3.mp3";
+
+    let ftganti = 0;
+    let fungsiAwal = 0;
+    let slov = 0;
+    let opsLcheck = 0;
+
+    const swals = Swal.mixin({
+      allowOutsideClick: false,
+      confirmButtonColor: '#ff85a1',
+      cancelButtonColor: '#ffa6c1',
+      imageHeight: 90
+    });
+
+    const kadoIn = document.getElementById("kadoIn");
+    const ket = document.getElementById("ket");
+    const fotostiker = document.getElementById("fotostiker");
+    const audio = document.getElementById("linkmp3");
+
+    kadoIn.onclick = function () {
+      if (fungsiAwal === 0) {
+        fungsiAwal = 1;
+        audio.play().catch(e => console.log("Audio play started"));
+        
+        kadoIn.style.transform = "scale(0)";
+        kadoIn.style.opacity = "0";
+        setTimeout(() => { kadoIn.style.display = "none"; }, 300);
+        ket.style.display = "none";
+        setTimeout(inipesan, 400);
+      }
+    };
+
+    async function inipesan() {
+      window.nama = "baby";
+      vketikhalo = "Love You, My Baby 💕";
+      await swals.fire({ title: 'Love You, My Baby! 💖', imageUrl: 'c:\\Users\\kapil\\OneDrive\\Desktop\\ANNANYA-main\\ANNANYA-main\\assets\\g5.gif' });
+      await swals.fire({ title: 'It\'s our special day today! ✨', imageUrl: 'c:\\Users\\kapil\\OneDrive\\Desktop\\ANNANYA-main\\ANNANYA-main\\assets\\mmm.gif' });
+      await swals.fire({ title: 'Happy Anniversary! 🎉🌸', imageUrl: 'c:\\Users\\kapil\\OneDrive\\Desktop\\ANNANYA-main\\ANNANYA-main\\assets\\pandapanah.gif' });
+      mulainama();
+    }
+
+    function mulainama() {
+      fotostiker.style.display = "inline-flex";
+      setTimeout(ftmuncul, 200);
+      setTimeout(kethalo, 500);
+    }
+
+    function ftmuncul() {
+      const stickers = [fotostiker, fotostiker1, fotostiker2, fotostiker3, fotostiker4, fotostiker5];
+      stickers.forEach(s => s.style.display = "none");
+      if(stickers[ftganti]) {
+        stickers[ftganti].style.display = "inline-flex";
+      }
+    }
+
+    function kethalo() {
+      document.getElementById("halo").innerHTML = "";
+      new TypeIt("#halo", {
+        strings: [vketikhalo],
+        startDelay: 50,
+        speed: 40,
+        waitUntilVisible: true,
+        afterComplete: function () {
+          halo.innerHTML = vketikhalo;
+          setTimeout(bqmuncul, 200);
+        },
+      }).go();
+    }
+
+    function bqmuncul() {
+      mulaiketik1();
+    }
+
+    function mulaiketik1() {
+      setTimeout(function () {
+        opsLcheck += 1;
+        aktipesan1();
+      }, 300);
+    }
+
+    function aktipesan1() {
+      kalimat.innerHTML = pesan1.innerHTML;
+      kolombaru.style.display = "flex";
+    }
+
+    document.getElementById("lv1").onclick = function () { this.style.opacity = "0.2"; slov++; checkslov(); };
+    document.getElementById("lv2").onclick = function () { this.style.opacity = "0.2"; slov++; checkslov(); };
+    document.getElementById("lv3").onclick = function () { this.style.opacity = "0.2"; slov++; checkslov(); };
+    document.getElementById("lv4").onclick = function () { this.style.opacity = "0.2"; slov++; checkslov(); };
+
+    function checkslov() {
+      if (slov === 4) {
+        kolombaru.style.display = "none";
+        setTimeout(aktipesan2, 400);
+      }
+    }
+
+    function aktipesan2() {
+      kalimat.innerHTML = "";
+      new TypeIt("#kalimat", {
+        strings: ["Hold on a second... ✨"],
+        speed: 40,
+        afterComplete: function () {
+          setTimeout(aktipesan3, 600);
+        },
+      }).go();
+    }
+
+    function aktipesan3() {
+      ftganti = 2; ftmuncul();
+      kalimat.style.display = "none";
+      pesan3.classList.remove("sembunyi");
+      document.getElementById("pesan3").innerHTML = "";
+      new TypeIt("#pesan3", {
+        strings: ["Hey.. today is our special day! 🎉"],
+        speed: 45,
+        afterComplete: function () {
+          setTimeout(aktipesan4, 1000);
+        },
+      }).go();
+    }
+
+    function aktipesan4() {
+      pesan3.classList.add("sembunyi");
+      kalimat.style.display = "block";
+      kalimat.innerHTML = pesan4.innerHTML;
+      setTimeout(aktipesan5, 1200);
+    }
+
+    function aktipesan5() {
+      ftganti = 3; ftmuncul();
+      pesan5.classList.remove("sembunyi");
+      document.getElementById("pesan5").innerHTML = "";
+      new TypeIt("#pesan5", {
+        strings: ["Another amazing year together, and you're still my favorite person in the world! 🥰"],
+        speed: 45,
+        afterComplete: function () {
+          setTimeout(aktipesan6, 1000);
+        },
+      }).go();
+    }
+
+    function aktipesan6() {
+      pesan5.classList.add("sembunyi");
+      pesan6.classList.remove("sembunyi");
+      document.getElementById("pesan6").innerHTML = "";
+      new TypeIt("#pesan6", {
+        strings: ["From being my adorable girlfriend to my future wife, loving you is the easiest decision ever 💕"],
+        speed: 45,
+        afterComplete: function () {
+          setTimeout(aktipesan7, 1000);
+        },
+      }).go();
+    }
+
+    function aktipesan7() {
+      ftganti = 1; ftmuncul();
+      pesan6.classList.add("sembunyi");
+      pesan7.classList.remove("sembunyi");
+      document.getElementById("pesan7").innerHTML = "";
+      new TypeIt("#pesan7", {
+        strings: ["May our love continue to bloom every single day until forever!"],
+        speed: 45,
+        afterComplete: function () {
+          setTimeout(aktipesan9, 1000);
+        },
+      }).go();
+    }
+
+    function aktipesan9() {
+      pesan7.classList.add("sembunyi");
+      ftganti = 4; ftmuncul();
+      pesan9.classList.remove("sembunyi");
+      document.getElementById("pesan9").innerHTML = "";
+
+      new TypeIt("#pesan9", {
+        strings: ["I don't just count the days we spend together, I celebrate every smile, quiet hug, and beautiful dream we share 💕"],
+        speed: 45,
+        afterComplete: function () {
+          setTimeout(aktipesan10, 1000);
+        },
+      }).go();
+    }
+
+    function aktipesan10() {
+      ftganti = 5; ftmuncul();
+      pesan9.classList.add("sembunyi");
+      pesan10.classList.remove("sembunyi");
+      
+      confetti({
+        particleCount: 120,
+        spread: 80,
+        origin: { y: 0.6 }
+      });
+
+      // Show final redirect button
+      Tombol.classList.remove("sembunyi");
+    }
+
+    document.getElementById("By").onclick = function () {
+      // Set a different song for carousel page.
+      localStorage.setItem(carouselSongPathKey, carouselSecondSongPath);
+
+      window.location.href = "carousel.html";
+    };
+  </script>
+</body>
+
+</html>

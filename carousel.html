@@ -1,0 +1,713 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Happy Anniversary Baby 💕</title>
+
+  <!-- Google Fonts: Quicksand & Dancing Script -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@600;700&family=Quicksand:wght@500;700&display=swap" rel="stylesheet">
+
+  <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1/dist/confetti.browser.min.js"></script>
+
+  <style>
+    :root {
+      --bg-gradient: linear-gradient(135deg, #FFD1DC 0%, #E6E6FA 50%, #D4F1F9 100%);
+      --accent-pink: #ff85a1;
+      --accent-hover: #f76c8c;
+      --text-color: #5c4b51;
+      --card-radius: 20px;
+
+      /* Envelope Variables */
+      --env-base: #d8a36c;
+      --env-dark: #be8a56;
+      --env-shadow: #9e6d3d;
+      --letter-bg: #ffffff;
+      --tape-bg: #ffffff;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      height: 100vh;
+      background: var(--bg-gradient);
+      font-family: 'Quicksand', sans-serif;
+      overflow: hidden;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      perspective: 1000px;
+      touch-action: none;
+    }
+
+    /* Background Canvas for Fireworks & Hearts */
+    #canvas {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 1;
+    }
+
+    /* Floating Header Title */
+    .title-box {
+      position: absolute;
+      top: 5vh;
+      text-align: center;
+      z-index: 10;
+      background: rgba(255, 255, 255, 0.7);
+      padding: 12px 30px;
+      border-radius: 30px;
+      backdrop-filter: blur(8px);
+      box-shadow: 0 10px 25px rgba(0,0,0,0.05);
+      border: 2px solid rgba(255,255,255,0.8);
+    }
+
+    .title-box h1 {
+      font-family: 'Dancing Script', cursive;
+      font-size: 2.2rem;
+      color: var(--accent-pink);
+    }
+
+    .title-box p {
+      font-size: 0.9rem;
+      color: var(--text-color);
+      font-weight: 700;
+    }
+
+    /* 3D Spin Carousel Container */
+    #drag-container, #spin-container {
+      position: relative;
+      display: flex;
+      margin: auto;
+      transform-style: preserve-3d;
+      z-index: 5;
+    }
+
+    #drag-container {
+      cursor: grab;
+    }
+
+    #drag-container:active {
+      cursor: grabbing;
+    }
+
+    #drag-container img {
+      transform-style: preserve-3d;
+      position: absolute;
+      left: 0;
+      top: 0;
+      width: 140px;
+      height: 180px;
+      object-fit: cover;
+      border-radius: var(--card-radius);
+      border: 4px solid #ffffff;
+      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.15);
+      transition: opacity 1s ease, box-shadow 0.3s ease;
+      user-select: none;
+    }
+
+    #drag-container img:hover {
+      box-shadow: 0 15px 30px rgba(255, 133, 161, 0.7);
+    }
+
+    /* Center Message Fix - Visible on Top */
+    #spin-container .center-message {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%) translateZ(0px);
+      text-align: center;
+      pointer-events: none;
+      z-index: 50;
+    }
+
+    #spin-container .center-message p {
+      font-family: 'Dancing Script', cursive;
+      color: #d90429;
+      font-size: 1.8rem;
+      font-weight: bold;
+      white-space: nowrap;
+      text-shadow: 0 3px 12px rgba(255, 255, 255, 0.9), 0 2px 5px rgba(0,0,0,0.2);
+      margin-bottom: 10px;
+    }
+
+    #spin-container .center-message .button {
+      pointer-events: auto;
+      background: #ff85a1;
+      border: none;
+      width: 55px;
+      height: 55px;
+      border-radius: 50%;
+      cursor: pointer;
+      box-shadow: 0 0 25px rgba(255, 133, 161, 0.9);
+      display: inline-flex;
+      justify-content: center;
+      align-items: center;
+      font-size: 1.6rem;
+      margin: 0 auto;
+      animation: giftPulse 1.8s infinite alternate ease-in-out;
+    }
+
+    @keyframes giftPulse {
+      0% {
+        transform: scale(0.95);
+        box-shadow: 0 0 15px rgba(255, 133, 161, 0.6);
+      }
+      100% {
+        transform: scale(1.15);
+        box-shadow: 0 0 30px rgba(255, 133, 161, 1);
+      }
+    }
+
+    #ground {
+      width: 500px;
+      height: 500px;
+      position: absolute;
+      top: 100%;
+      left: 50%;
+      transform: translate(-50%,-50%) rotateX(90deg);
+      background: radial-gradient(center center, radial, rgba(255,255,255,0.6), rgba(255,255,255,0));
+      border-radius: 50%;
+      pointer-events: none;
+    }
+
+    /* Open Letter Button */
+    .letter-btn {
+      position: absolute;
+      bottom: 6vh;
+      z-index: 20;
+      background: var(--accent-pink);
+      color: white;
+      border: none;
+      padding: 14px 32px;
+      font-size: 1.1rem;
+      font-weight: 700;
+      font-family: 'Quicksand', sans-serif;
+      border-radius: 30px;
+      cursor: pointer;
+      box-shadow: 0 8px 25px rgba(255, 133, 161, 0.5);
+      transition: all 0.3s ease;
+    }
+
+    .letter-btn:hover {
+      background: var(--accent-hover);
+      transform: translateY(-3px) scale(1.05);
+      box-shadow: 0 12px 30px rgba(255, 133, 161, 0.7);
+    }
+
+    /* Envelope Modal Overlay */
+    .modal-overlay {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: rgba(0, 0, 0, 0.65);
+      backdrop-filter: blur(6px);
+      z-index: 100;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.4s ease;
+      perspective: 1200px;
+    }
+
+    .modal-overlay.active {
+      opacity: 1;
+      pointer-events: auto;
+    }
+
+    .wrapper {
+      position: relative;
+      width: 290px;
+      height: 180px;
+      cursor: pointer;
+      margin-top: 100px;
+    }
+
+    .envelope {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      background: var(--env-dark);
+      border-radius: 8px;
+      box-shadow: 0 20px 40px rgba(0, 0, 0, 0.6);
+    }
+
+    .letter {
+      position: absolute;
+      bottom: 8px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 88%;
+      height: 75%;
+      background: var(--letter-bg);
+      border-radius: 8px;
+      padding: 12px 10px;
+      box-shadow: 0 -2px 10px rgba(0,0,0,0.15);
+      z-index: 2;
+      transition: transform 0.8s cubic-bezier(0.4, 0, 0.2, 1) 0.5s, 
+                  height 0.8s ease 0.5s, 
+                  max-height 0.8s ease 0.5s;
+      max-height: 120px;
+      overflow-y: auto;
+      font-family: 'Dancing Script', cursive;
+    }
+
+    .letter::-webkit-scrollbar {
+      width: 4px;
+    }
+    .letter::-webkit-scrollbar-thumb {
+      background-color: #ff85a1;
+      border-radius: 10px;
+    }
+
+    .letter-text {
+      color: #2b2b2b;
+      font-size: 1.05rem;
+      line-height: 1.4;
+      text-align: center;
+      font-weight: 700;
+    }
+
+    .letter-text p {
+      margin-bottom: 12px;
+    }
+
+    .letter-text p:last-child {
+      margin-bottom: 0;
+    }
+
+    .highlight {
+      color: #d90429;
+      font-size: 1.15rem;
+    }
+
+    .flap-top {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 0;
+      height: 0;
+      border-left: 145px solid transparent;
+      border-right: 145px solid transparent;
+      border-top: 105px solid var(--env-base);
+      transform-origin: top;
+      transition: transform 0.6s ease 0.4s, z-index 0.2s ease 0.4s;
+      z-index: 5;
+    }
+
+    .flap-left {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 0;
+      height: 0;
+      border-top: 90px solid transparent;
+      border-bottom: 90px solid transparent;
+      border-left: 150px solid var(--env-dark);
+      z-index: 4;
+    }
+
+    .flap-right {
+      position: absolute;
+      top: 0;
+      right: 0;
+      width: 0;
+      height: 0;
+      border-top: 90px solid transparent;
+      border-bottom: 90px solid transparent;
+      border-right: 150px solid var(--env-dark);
+      z-index: 4;
+    }
+
+    .flap-bottom {
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      width: 0;
+      height: 0;
+      border-left: 145px solid transparent;
+      border-right: 145px solid transparent;
+      border-bottom: 100px solid var(--env-shadow);
+      z-index: 4;
+    }
+
+    .tape-container {
+      position: absolute;
+      top: 50%;
+      left: -4%;
+      width: 108%;
+      height: 30px;
+      transform: translateY(-50%);
+      z-index: 10;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      transition: opacity 0.4s ease 0.3s;
+    }
+
+    .tape-strip {
+      width: 100%;
+      height: 100%;
+      background: var(--tape-bg);
+      box-shadow: 0 4px 10px rgba(0,0,0,0.3);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      border-radius: 3px;
+      position: relative;
+    }
+
+    .hearts {
+      color: #e63946;
+      font-size: 0.9rem;
+      letter-spacing: 2px;
+      white-space: nowrap;
+    }
+
+    .scissors {
+      position: absolute;
+      right: 8px;
+      top: -10px;
+      font-size: 1.3rem;
+      transform: rotate(-90deg);
+      z-index: 12;
+      filter: drop-shadow(2px 2px 4px rgba(0,0,0,0.5));
+      transition: right 0.6s ease-in-out, opacity 0.3s ease 0.4s;
+    }
+
+    .wrapper.open .scissors {
+      right: 90%;
+      opacity: 0;
+    }
+
+    .wrapper.open .tape-container {
+      opacity: 0;
+      pointer-events: none;
+    }
+
+    .wrapper.open .flap-top {
+      transform: rotateX(180deg);
+      z-index: 1;
+      transition: transform 0.6s ease, z-index 0.1s ease 0.3s;
+    }
+
+    .wrapper.open .letter {
+      transform: translate(-50%, -100px);
+      max-height: 240px;
+      height: 220px;
+      z-index: 8;
+      box-shadow: 0 15px 35px rgba(0,0,0,0.4);
+    }
+
+    .close-modal-btn {
+      margin-top: 50px;
+      background: var(--accent-pink);
+      color: #fff;
+      border: none;
+      padding: 10px 28px;
+      border-radius: 20px;
+      font-weight: 700;
+      font-family: 'Quicksand', sans-serif;
+      cursor: pointer;
+      box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+      transition: background 0.3s ease;
+      z-index: 20;
+    }
+
+    .close-modal-btn:hover {
+      background: var(--accent-hover);
+    }
+  </style>
+</head>
+
+<body>
+
+  <audio id="carouselAudio" loop autoplay class="sembunyi"></audio>
+
+  <!-- Animated Canvas Background -->
+  <canvas id="canvas"></canvas>
+
+  <div class="title-box">
+    <h1>Happy Anniversary Baby ❤️</h1>
+    <p>Our beautiful memories together</p>
+  </div>
+
+  <div id="drag-container">
+    <div id="spin-container">
+      <!-- 8 Image Slots -->
+      <img src="c:\Users\kapil\OneDrive\Desktop\Birthday0111\Birthday0111\images\1.jpeg" alt="Memory 1">
+      <img src="c:\Users\kapil\OneDrive\Desktop\Birthday0111\Birthday0111\images\2.jpeg" alt="Memory 2">
+      <img src="c:\Users\kapil\OneDrive\Desktop\Birthday0111\Birthday0111\images\3.jpeg" alt="Memory 3">
+      <img src="c:\Users\kapil\OneDrive\Desktop\Birthday0111\Birthday0111\images\4.jpeg" alt="Memory 4">
+      <img src="c:\Users\kapil\OneDrive\Desktop\Birthday0111\Birthday0111\images\5.jpeg" alt="Memory 5">
+      <img src="c:\Users\kapil\OneDrive\Desktop\Birthday0111\Birthday0111\images\6.jpeg" alt="Memory 6">
+      <img src="c:\Users\kapil\OneDrive\Desktop\Birthday0111\Birthday0111\images\7.jpeg" alt="Memory 7">
+      <img src="c:\Users\kapil\OneDrive\Desktop\Birthday0111\Birthday0111\images\8.jpeg" alt="Memory 8">
+      
+      <div class="center-message">
+        <p>Happy Anniversary Baby ❤️❤️</p>
+        <button class="button" onclick="openModal()">🎁</button>
+      </div>
+    </div>
+    <div id="ground"></div>
+  </div>
+
+  <!-- Letter Trigger Button -->
+  <button class="letter-btn" onclick="openModal()">Open Love Letter 💌</button>
+
+  <!-- Envelope Popup Modal -->
+  <div class="modal-overlay" id="letterModal">
+    
+    <div class="wrapper" id="envelopeWrapper">
+      <div class="envelope">
+        
+        <div class="flap-top"></div>
+        <div class="flap-left"></div>
+        <div class="flap-right"></div>
+        <div class="flap-bottom"></div>
+
+        <div class="tape-container">
+          <div class="tape-strip">
+            <div class="hearts">❤️ ❤️ ❤️ ❤️ ❤️ ❤️ ❤️ ❤️ ❤️ ❤️ ❤️ ❤️</div>
+          </div>
+          <div class="scissors">✂️</div>
+        </div>
+
+        <div class="letter">
+          <div class="letter-text">
+            <p>Happy 5th Anniversary, my love! 💖</p>
+            <p>Ever since August 18, 2021, every single moment with you has felt like a beautiful dream.</p>
+            <p>That’s 5 whole years, 60 unforgettable months, and 1,826 days of loving you... and choosing you over and over again. ✨</p>
+            <p>Thank you for being my favorite comfort, my biggest smile, and my best decision ever.</p>
+            <p class="highlight">I love you endlessly, today & forever! 🥂💍❤️</p>
+          </div>
+        </div>
+
+      </div>
+    </div>
+
+    <button class="close-modal-btn" onclick="closeModal()">Close Letter ❤️</button>
+  </div>
+
+  <script>
+    const carouselSongPathKey = "carouselSongPath";
+    const carouselDefaultSong = "c:\\Users\\kapil\\OneDrive\\Desktop\\Birthday0111\\Birthday0111\\music\\music2.mp3.mp3";
+
+    function setupCarouselMusic() {
+      const audio = document.getElementById("carouselAudio");
+      const selectedSong = localStorage.getItem(carouselSongPathKey) || carouselDefaultSong;
+
+      audio.src = selectedSong;
+      audio.play().catch(() => {
+        // Retry on first user interaction if autoplay is blocked.
+        document.addEventListener("pointerdown", () => audio.play(), { once: true });
+      });
+    }
+
+    setupCarouselMusic();
+
+    const radius = 240; 
+    const imgWidth = 140;
+    const imgHeight = 180;
+
+    const odrag = document.getElementById('drag-container');
+    const ospin = document.getElementById('spin-container');
+    const aImg = ospin.getElementsByTagName('img');
+    const aEle = [...aImg];
+
+    ospin.style.width = imgWidth + "px";
+    ospin.style.height = imgHeight + "px";
+
+    function init() {
+      for (let i = 0; i < aEle.length; i++) {
+        aEle[i].style.transform = "rotateY(" + (i * (360 / aEle.length)) + "deg) translateZ(" + radius + "px)";
+        aEle[i].style.transition = "transform 1s";
+      }
+    }
+
+    setTimeout(init, 300);
+
+    let tX = 0, tY = 10;
+    let autoRotateSpeed = 0.2; 
+    let isDragging = false;
+
+    function applyTransform(obj) {
+      if(tY > 45) tY = 45;
+      if(tY < -45) tY = -45;
+      obj.style.transform = "rotateX(" + (-tY) + "deg) rotateY(" + (tX) + "deg)";
+    }
+
+    function frameLoop() {
+      if (!isDragging) {
+        tX += autoRotateSpeed;
+        applyTransform(odrag);
+      }
+      requestAnimationFrame(frameLoop);
+    }
+    requestAnimationFrame(frameLoop);
+
+    let sX, sY, nX, nY;
+
+    document.onpointerdown = function (e) {
+      isDragging = true;
+      e = e || window.event;
+      sX = e.clientX;
+      sY = e.clientY;
+
+      this.onpointermove = function (e) {
+        if (!isDragging) return;
+        e = e || window.event;
+        nX = e.clientX;
+        nY = e.clientY;
+        let desX = nX - sX;
+        let desY = nY - sY;
+        
+        tX += desX * 0.2;
+        tY += desY * 0.2;
+        applyTransform(odrag);
+        
+        sX = nX;
+        sY = nY;
+      };
+
+      this.onpointerup = function () {
+        this.onpointermove = null;
+        this.onpointerup = null;
+        isDragging = false;
+      };
+
+      return false;
+    };
+
+    const wrapper = document.getElementById('envelopeWrapper');
+    wrapper.addEventListener('click', () => {
+      wrapper.classList.toggle('open');
+    });
+
+    function openModal() {
+      document.getElementById('letterModal').classList.add('active');
+    }
+
+    function closeModal() {
+      document.getElementById('letterModal').classList.remove('active');
+      wrapper.classList.remove('open');
+    }
+
+    const canvas = document.getElementById("canvas");
+    if (canvas) {
+        const ctx = canvas.getContext("2d");
+        canvas.width = window.innerWidth;
+        canvas.height = window.innerHeight;
+
+        function random(min, max) {
+            return Math.random() * (max - min) + min;
+        }
+
+        function Firework(x, y) {
+            this.x = x;
+            this.y = y;
+            this.radius = random(2, 4);
+            this.color = `hsl(${random(0, 360)}, 100%, 50%)`;
+            this.vx = random(-3, 3);
+            this.vy = random(-3, 3);
+            this.life = 100;
+        }
+
+        Firework.prototype.draw = function () {
+            ctx.beginPath();
+            ctx.arc(this.x, this.y, this.radius, 0, Math.PI * 2);
+            ctx.fillStyle = this.color;
+            ctx.fill();
+        };
+
+        Firework.prototype.update = function () {
+            this.x += this.vx;
+            this.y += this.vy;
+            this.life--;
+        };
+
+        function Heart(x, y) {
+            this.x = x;
+            this.y = y;
+            this.size = random(20, 40);
+            this.color = 'red';
+            this.vy = random(-2, -1);
+            this.opacity = 1;
+        }
+
+        Heart.prototype.draw = function () {
+            ctx.beginPath();
+            ctx.moveTo(this.x, this.y);
+            ctx.bezierCurveTo(this.x - this.size / 2, this.y - this.size / 2, this.x - this.size, this.y + this.size / 3, this.x, this.y + this.size);
+            ctx.bezierCurveTo(this.x + this.size, this.y + this.size / 3, this.x + this.size / 2, this.y - this.size / 2, this.x, this.y);
+            ctx.fillStyle = this.color;
+            ctx.globalAlpha = this.opacity;
+            ctx.fill();
+            ctx.globalAlpha = 1;
+        };
+
+        Heart.prototype.update = function () {
+            this.y += this.vy;
+            this.opacity -= 0.01;
+        };
+
+        let fireworks = [];
+        let hearts = [];
+
+        function animate() {
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+            if (Math.random() < 0.1) {
+                fireworks.push(new Firework(random(0, canvas.width), random(0, canvas.height)));
+            }
+            if (Math.random() < 0.05) {
+                hearts.push(new Heart(random(0, canvas.width), canvas.height));
+            }
+
+            fireworks.forEach((firework, index) => {
+                firework.draw();
+                firework.update();
+                if (firework.life <= 0) {
+                    fireworks.splice(index, 1);
+                }
+            });
+
+            hearts.forEach((heart, index) => {
+                heart.draw();
+                heart.update();
+                if (heart.opacity <= 0) {
+                    hearts.splice(index, 1);
+                }
+            });
+
+            requestAnimationFrame(animate);
+        }
+        animate();
+    }
+
+    window.onload = () => {
+      confetti({
+        particleCount: 80,
+        spread: 60,
+        origin: { y: 0.7 }
+      });
+    };
+  </script>
+</body>
+
+</html>
